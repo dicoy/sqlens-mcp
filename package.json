@@ -1,0 +1,65 @@
+{
+  "name": "sqlens-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that gives Claude a read-only lens into your dev databases — schemas, queries, and query plans across Postgres, MySQL, and SQLite",
+  "type": "module",
+  "license": "MIT",
+  "author": "dicoy",
+  "homepage": "https://github.com/dicoy/sqlens-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dicoy/sqlens-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "database",
+    "postgres",
+    "mysql",
+    "sqlite",
+    "claude",
+    "ai"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "dist/index.js",
+  "bin": {
+    "sqlens-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src/",
+    "lint:fix": "biome check src/ --write",
+    "format": "biome format src/ --write",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "ci": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "demo": "tsx demo/demo.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "better-sqlite3": "^11.10.0",
+    "mysql2": "^3.14.1",
+    "pg": "^8.16.0",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^20.17.6",
+    "@types/pg": "^8.11.14",
+    "@vitest/coverage-v8": "^2.1.8",
+    "tsup": "^8.3.5",
+    "tsx": "^4.22.4",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
